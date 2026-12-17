@@ -289,6 +289,118 @@
 }
 .view { display: none; }
 .view.active { display: block; }
+
+/* ----- Gap Detection styles ----- */
+.gaps-hello{font-size:15px;color:var(--ink);margin:0 0 8px}
+.gaps-hello b{color:var(--ink)}
+.gaps-sub{color:var(--ink-dim);font-size:13px;margin:0 0 20px}
+
+.rail-wrap{position:relative;margin:0 -4px 28px}
+.rail-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}
+.rail-head .lbl{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em}
+.btn-regen{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn-regen:hover{filter:brightness(1.1)}
+.btn-regen::before{content:"✨";font-size:13px}
+
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 10px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+.gap-card{
+  flex:0 0 320px;scroll-snap-align:start;
+  background:var(--panel);border:1px solid #2a3140;border-radius:12px;
+  padding:14px 16px;position:relative;cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.gap-card:hover{border-color:#8b5cf6;transform:translateY(-1px);box-shadow:0 8px 24px rgba(139,92,246,.1)}
+.gap-card.selected{border-color:#8b5cf6;box-shadow:0 0 0 1px #8b5cf6 inset}
+.gap-card .gc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gap-card .gc-ai{font-size:12px;color:#c4b5fd}
+.gap-card .gc-type{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px}
+.gc-type.g1{background:rgba(255,107,107,.12);color:#ffb3b3;border:1px solid rgba(255,107,107,.3)}
+.gc-type.g2{background:rgba(78,163,255,.13);color:#8cc0ff;border:1px solid rgba(78,163,255,.3)}
+.gc-type.g3{background:rgba(251,191,36,.13);color:#ffd977;border:1px solid rgba(251,191,36,.3)}
+.gc-type.conv{background:rgba(139,92,246,.13);color:#c4b5fd;border:1px solid rgba(139,92,246,.35)}
+.gap-card .gc-conf{font-size:10px;color:var(--ink-faint);margin-left:auto;text-transform:uppercase;letter-spacing:.05em}
+.gap-card .gc-title{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.005em;line-height:1.35}
+.gap-card .gc-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.5;flex-grow:1}
+.gap-card .gc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.gap-card .gc-src{font-size:11px;color:var(--accent);cursor:pointer;text-decoration:none}
+.gap-card .gc-src:hover{text-decoration:underline}
+.gap-card .gc-btn{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);padding:5px 11px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500}
+.gap-card .gc-btn:hover{background:#262c36;border-color:#3a4150}
+.gap-card .gc-btn.primary{background:var(--accent);color:#06121f;border-color:var(--accent);font-weight:600}
+.gap-card .gc-btn.primary:hover{filter:brightness(1.08)}
+
+.rail-nav{display:flex;gap:6px;margin:4px 4px 0;justify-content:flex-end}
+.rail-nav button{background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);width:28px;height:28px;border-radius:6px;cursor:pointer;font:inherit}
+.rail-nav button:hover{color:var(--ink);border-color:#3a4150}
+
+/* Members table */
+.members-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.members-head .mh-count{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em}
+
+.members-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:28px}
+table.members{width:100%;border-collapse:collapse;font-size:13px}
+table.members thead th{text-align:left;padding:11px 14px;color:var(--ink-faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);background:var(--panel-2)}
+table.members tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+table.members tbody tr:last-child td{border-bottom:0}
+table.members tbody tr:hover td{background:var(--panel-2)}
+table.members .avatar{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--ink);margin-right:10px;vertical-align:middle}
+table.members .cname{font-weight:500;color:var(--ink);display:inline-block;vertical-align:middle}
+table.members .cdept{color:var(--ink-dim);font-size:12px}
+table.members .airecom{color:var(--ink-faint);font-size:12px}
+.action-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(139,92,246,.13);color:#c4b5fd;border:1px solid rgba(139,92,246,.3);padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:all .12s}
+.action-chip:hover{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.5)}
+.action-chip::before{content:"✨";font-size:10px}
+.action-chip.selected{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+
+/* Evidence drawer */
+.drawer{
+  position:fixed;top:0;right:0;width:420px;height:100vh;
+  background:var(--panel);border-left:1px solid var(--line);
+  box-shadow:-20px 0 60px rgba(0,0,0,.5);
+  transform:translateX(100%);transition:transform .25s ease-out;
+  z-index:100;overflow-y:auto;padding:24px 22px;
+}
+.drawer.open{transform:translateX(0)}
+.drawer .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.drawer h3.dtitle{font-size:16px;margin:0;color:var(--ink);line-height:1.35}
+.drawer .dclose{background:none;border:0;color:var(--ink-dim);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+.drawer .dclose:hover{color:var(--ink)}
+.drawer .dmeta{font-size:12px;color:var(--ink-faint);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drawer .dsection{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 10px}
+.drawer .evid{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.drawer .evid .et{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.drawer .evid .et .k{font-weight:600}
+.drawer .evid .eq{font-family:"SF Mono",ui-monospace,monospace;font-size:12.5px;color:var(--ink);line-height:1.6;background:#0f1217;padding:10px 12px;border-radius:6px;border-left:3px solid #8b5cf6;margin-top:6px}
+.drawer .daction{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.drawer .daction button{flex:1;min-width:110px;padding:9px 12px;border-radius:7px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)}
+.drawer .daction button.primary{background:var(--accent);color:#06121f;border-color:var(--accent);font-weight:600}
+.drawer .daction button:hover{filter:brightness(1.08)}
+.drawer .dreason{font-size:12px;color:var(--ink-dim);margin:14px 0 4px;line-height:1.6}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+
+/* Legend / explainer blocks */
+.gap-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 28px}
+.gap-legend .gl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.gap-legend .gl-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-bottom:6px}
+.gap-legend .gl-title{font-weight:600;font-size:13px;color:var(--ink);margin-bottom:4px}
+.gap-legend .gl-desc{font-size:12px;color:var(--ink-dim);line-height:1.5}
+
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.pipeline .pstep{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.pipeline .pstep .pn{position:absolute;top:10px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-faint);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pipeline .pstep h4{margin:0 0 6px;font-size:13px;color:var(--ink)}
+.pipeline .pstep p{margin:0;font-size:12px;color:var(--ink-dim);line-height:1.5}
+
+@media (max-width:900px){
+  .gap-legend{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:repeat(2,1fr)}
+  .drawer{width:92%}
+}
+
 </style>
 </head>
 <body>
@@ -298,7 +410,7 @@
   <span class="brand">Buying Center · Weiland Bau</span>
   <button data-view="roles" class="active">1 · Role Determination</button>
   <button data-view="rels">2 · Relationship Determination</button>
-  <a href="ai-pipeline.html" style="margin-left:auto;color:#9aa3af;text-decoration:none;font-size:13px;padding:7px 14px;border:1px solid #232933;border-radius:7px;background:#13161b;align-self:center">AI Pipeline →</a>
+  <button data-view="gaps">3 · Gap Detection</button>
 </nav>
 
 <div class="view active" id="view-roles">
@@ -1080,6 +1192,274 @@ she approves.</span>"
 </div>
 </div>
 
+<!-- ============================================================== -->
+<!-- VIEW 3: GAP DETECTION                                            -->
+<!-- ============================================================== -->
+<div class="view" id="view-gaps">
+<div class="wrap">
+
+<header>
+  <h1>Buying Center Gap Detection — Bosch × Weiland Bau</h1>
+  <div class="sub">Lena has 7 contacts in the Buying Center, roles determined, relationships mapped. Gap Detection answers the next question: <b>what's missing?</b> Same cast, same 13 artifacts as the Roles and Relationships tabs — this view shows the exact gap cards that come out of the AI pipeline, each traceable to source emails and notes.</div>
+  <nav class="jump">
+    <a href="#g-rail">Focus for today</a>
+    <a href="#g-members">Members &amp; AI Recom</a>
+    <a href="#g-legend">Gap types</a>
+    <a href="#g-pipeline">How it works</a>
+    <a href="#g-testing">How to test</a>
+  </nav>
+</header>
+
+<section id="g-rail">
+  <div class="rail-head">
+    <div>
+      <p class="gaps-hello"><b>Lena</b>, here are a few things you could focus on today.</p>
+      <p class="gaps-sub">6 gaps detected for Weiland Bau × Fleet Modernization opportunity · ordered by severity × confidence · click any card for evidence.</p>
+    </div>
+    <button class="btn-regen" id="btn-regen">Regenerate</button>
+  </div>
+
+  <div class="rail" id="gap-rail">
+
+    <!-- Card 1: Add CFO (G2+G3 converged, High) -->
+    <div class="gap-card" data-gap="cfo">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type conv">Missing Member + Function</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">Add CFO as a member</div>
+      <div class="gc-desc">Referenced by Markus Berger as the commercial sign-off gate. Finance function is unrepresented on a €1.78M framework deal.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="cfo">Sources (2)</span>
+        <button class="gc-btn primary">Add Member</button>
+      </div>
+    </div>
+
+    <!-- Card 2: Add Legal (G2+G3 converged, High) -->
+    <div class="gap-card" data-gap="legal">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type conv">Missing Member + Function</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">Add Legal contact as a member</div>
+      <div class="gc-desc">3-year framework with SLAs, penalty clauses, exit conditions. Markus explicitly references legal review in Email 5.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="legal">Sources (2)</span>
+        <button class="gc-btn primary">Add Member</button>
+      </div>
+    </div>
+
+    <!-- Card 3: Confirm Markus DM (G1 deterministic, High) -->
+    <div class="gap-card" data-gap="markus">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type g1">Role Coverage</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">Confirm Decision Maker role for Markus Berger</div>
+      <div class="gc-desc">Tagged DM at Medium confidence. His own words say he defers to Dr. Weiland on final approval — he may be an Influencer, not a DM.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="markus">Sources (2)</span>
+        <button class="gc-btn">Reassign</button>
+      </div>
+    </div>
+
+    <!-- Card 4: Add CEO (G2 advisory, Medium) -->
+    <div class="gap-card" data-gap="ceo">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type g2">Missing Member</span>
+        <span class="gc-conf">Medium</span>
+      </div>
+      <div class="gc-title">Add CEO for visibility</div>
+      <div class="gc-desc">Dr. Weiland is briefing the CEO on Nov 25 before the board decision. Worth tracking visibility even if the CEO isn't actively engaged.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="ceo">Sources (1)</span>
+        <button class="gc-btn">Add Member</button>
+      </div>
+    </div>
+
+    <!-- Card 5: Region South counter-voice (G1 advisory, Medium) -->
+    <div class="gap-card" data-gap="south">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type g1">Role Coverage</span>
+        <span class="gc-conf">Medium</span>
+      </div>
+      <div class="gc-title">Region South counter-voice missing</div>
+      <div class="gc-desc">Thomas Keller is the only Region South contact and is classified Blocker. The pilot cannot run without that region's buy-in.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="south">Sources (2)</span>
+        <button class="gc-btn">Find candidates</button>
+      </div>
+    </div>
+
+    <!-- Card 6: Peter engage-or-remove (G1 deterministic, High) -->
+    <div class="gap-card" data-gap="peter">
+      <div class="gc-head">
+        <span class="gc-ai">✨</span>
+        <span class="gc-type g1">Role Coverage</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">Peter Lang has no role signal</div>
+      <div class="gc-desc">1 interaction in 90 days (11 words). Either engage him in the next 7 days to establish a role, or remove him from the Buying Center.</div>
+      <div class="gc-foot">
+        <span class="gc-src" data-gap="peter">Sources (1)</span>
+        <button class="gc-btn">Engage</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="g-members">
+  <div class="members-head">
+    <div><h2 style="margin:0">Buying Center · Members (7)</h2></div>
+    <div class="mh-count">AI Recom column anchors gaps to existing rows</div>
+  </div>
+  <div class="members-wrap">
+    <table class="members">
+      <thead>
+        <tr>
+          <th>Contact</th>
+          <th>Buying Role</th>
+          <th>AI Recom</th>
+          <th>Department</th>
+          <th>Job Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="avatar">KW</span><span class="cname">Dr. Katrin Weiland</span></td>
+          <td><span class="tag tag-dm">Decision Maker</span><span class="tag tag-conf">High</span></td>
+          <td class="airecom">—</td>
+          <td class="cdept">Executive</td>
+          <td class="cdept">COO</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">MB</span><span class="cname">Markus Berger</span></td>
+          <td><span class="tag tag-dm">Decision Maker</span><span class="tag tag-conf">Medium</span></td>
+          <td><span class="action-chip" data-gap="markus">1 Action</span></td>
+          <td class="cdept">Procurement</td>
+          <td class="cdept">Head of Procurement</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">SH</span><span class="cname">Sabine Hoffmann</span></td>
+          <td><span class="tag tag-champion">Champion</span><span class="tag tag-conf">High</span></td>
+          <td class="airecom">—</td>
+          <td class="cdept">Operations</td>
+          <td class="cdept">Fleet &amp; Tools Manager</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">TK</span><span class="cname">Thomas Keller</span></td>
+          <td><span class="tag tag-blocker">Blocker</span><span class="tag tag-conf">Medium–High</span></td>
+          <td><span class="action-chip" data-gap="south">1 Action</span></td>
+          <td class="cdept">Operations</td>
+          <td class="cdept">Senior Site Manager, Region South</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">IN</span><span class="cname">Ingrid Novak</span></td>
+          <td><span class="tag tag-influencer">Influencer</span><span class="tag tag-conf">High</span></td>
+          <td class="airecom">—</td>
+          <td class="cdept">HSE</td>
+          <td class="cdept">Head of Occupational Safety</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">RD</span><span class="cname">Rolf Dietrich</span></td>
+          <td><span class="tag tag-influencer">Influencer</span><span class="tag tag-conf">Medium</span></td>
+          <td class="airecom">—</td>
+          <td class="cdept">IT</td>
+          <td class="cdept">IT Infrastructure Lead</td>
+        </tr>
+        <tr>
+          <td><span class="avatar">PL</span><span class="cname">Peter Lang</span></td>
+          <td><span class="tag tag-unknown">Unknown</span><span class="tag tag-conf">Low</span></td>
+          <td><span class="action-chip" data-gap="peter">1 Action</span></td>
+          <td class="cdept">Operations</td>
+          <td class="cdept">Workshop Foreman, Munich</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="g-legend">
+  <h2>The three gap types this story covers</h2>
+  <p>The AI looks for three kinds of structural weakness in the Buying Center. Obsolete-contact pruning and relationship-path gaps are tracked as separate stories.</p>
+  <div class="gap-legend">
+    <div class="gl">
+      <span class="gl-tag gc-type g1">Role Coverage · G1</span>
+      <div class="gl-title">A critical role is absent, under-powered, or held with low confidence</div>
+      <div class="gl-desc">Deterministic rule layer first (no DM? no Champion on a near-close deal? low confidence on the DM slot?). AI advisory layer suggests structural concerns on top — for Weiland Bau, the lack of a counter-voice in Region South.</div>
+    </div>
+    <div class="gl">
+      <span class="gl-tag gc-type g2">Missing Member · G2</span>
+      <div class="gl-title">A deal-relevant person is named in interactions but not yet in the BC</div>
+      <div class="gl-desc">Named Entity Extraction over emails + notes, then a significance filter rejects people merely cc'd or mentioned in passing. Also suppresses reference customers (Kraft Bau) and selling-side names (Bosch SE).</div>
+    </div>
+    <div class="gl">
+      <span class="gl-tag gc-type g3">Function Gap · G3</span>
+      <div class="gl-title">A function required by the deal shape is unrepresented</div>
+      <div class="gl-desc">Tenant-editable rubric: deal &gt; €500K → Finance + Procurement; framework agreement → Legal; cloud component → IT, Security; construction + tools → Operations + Safety. Set-difference against BC departments.</div>
+    </div>
+  </div>
+  <p style="margin-top:14px;font-size:13px"><b>Convergence.</b> When G2 and G3 produce the same actionable gap — e.g., CFO is both named by Markus <i>and</i> required by the deal-value rubric — the UI shows <b>one card with both evidence streams stacked</b>, not two. Look at cards 1 and 2 in the rail above: both carry the "Missing Member + Function" badge.</p>
+</section>
+
+<section id="g-pipeline">
+  <h2>How the pipeline runs</h2>
+  <p>Deterministic rules fire first — they're cheap, explainable, and need no model call. The LLM is reserved for the two jobs rules can't do: pulling named people out of free-text notes, and reasoning about structural coverage.</p>
+  <div class="pipeline">
+    <div class="pstep"><div class="pn">1</div><h4>Rule layer · G1 + G3</h4><p>Check role presence, DM confidence, cold-start members. Apply the function rubric against BC departments. Emits High-confidence gaps directly.</p></div>
+    <div class="pstep"><div class="pn">2</div><h4>LLM · G2 extraction</h4><p>Prompt A: extract every deal-relevant person named in the last 90 days of emails + notes. Filter out BC members, selling-side, reference customers.</p></div>
+    <div class="pstep"><div class="pn">3</div><h4>LLM · G1 advisory</h4><p>Prompt B: given the committee + deal context + rules already fired, is there additional structural weakness? (e.g., no Region South voice beyond a Blocker.)</p></div>
+    <div class="pstep"><div class="pn">4</div><h4>Converge + rank</h4><p>Merge G2 + G3 cards when they point at the same missing person. Rank by severity × confidence. Suppress dismissed gaps for 14 days.</p></div>
+  </div>
+</section>
+
+<section id="g-testing">
+  <h2>How to test</h2>
+  <ol style="padding-left:20px;color:var(--ink-dim);font-size:14px;line-height:1.7">
+    <li>Seed the tenant per section 8 of <code class="q">JOURNEY_Bosch_Weiland_BuyingCenter.md</code> — Weiland Bau account, 7 contacts, 7 emails, 3 appointments, 3 visits. Also seed a non-BC Account contact directory with a CFO and a Head of Legal so G3 candidate-ranking has somewhere to land.</li>
+    <li>Run Role Determination. Verify the Members table above matches (Katrin DM High, Markus DM Medium, Sabine Champion High, Thomas Blocker, Ingrid Influencer High, Rolf Influencer Medium, Peter Unknown Low).</li>
+    <li>Run Gap Detection. The rail should return <b>exactly six cards</b> in the order shown, with the exact source citations shown in the evidence drawer (click any card).</li>
+    <li>Test the suppression rules:
+      <ul>
+        <li>Verify <b>Kraft Bau</b> is NOT extracted as a missing person — it's a reference customer, not a Weiland employee (Email 1).</li>
+        <li>Verify the <b>Bosch Solution Engineer</b> and <b>demo technician</b> are NOT extracted — they're selling-side (Appt 2, Visit 2).</li>
+        <li>Verify <b>Thomas's foremen</b> (unnamed) are NOT extracted — mentioned only as audience, not as deal gates (Appt 1, Visit 2).</li>
+      </ul>
+    </li>
+    <li>Test the convergence rule: the CFO gap should return as <b>one card</b> with 2 evidence sources (Email 5 + Appt 3), NOT as two cards (one G2 "add CFO", one G3 "Finance missing").</li>
+    <li>Dismiss the "Add CEO" card. Re-run. Expected: card does not reappear for 14 days unless a new artifact mentions the CEO.</li>
+    <li>Add a new email where Markus says "Dr. Weiland has delegated final commercial approval to me." Re-run. Expected: the "Confirm Markus DM" card disappears — the deferral evidence is now contradicted.</li>
+  </ol>
+</section>
+
+<footer>
+  Journey authored 2026-12-17 · Companion to <b>BuyingCenter_GapDetection_UserStory.md</b> · Reuses the Weiland Bau cast from the <a href="#roles">role-determination</a> and <a href="#rels">relationship-determination</a> tabs · Owner: Yogesh Vijay
+</footer>
+
+</div>
+</div>
+
+<!-- Evidence drawer (shared across tabs — lives outside views) -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh">
+    <h3 class="dtitle" id="drawer-title">Gap evidence</h3>
+    <button class="dclose" id="drawer-close" aria-label="Close">×</button>
+  </div>
+  <div class="dmeta" id="drawer-meta"></div>
+  <div class="dsection">Why this gap was raised</div>
+  <div id="drawer-reason" class="dreason"></div>
+  <div class="dsection">Evidence from the interaction corpus</div>
+  <div id="drawer-evidence"></div>
+  <div class="daction" id="drawer-actions"></div>
+</aside>
+
 </div>
 
 <script>
@@ -1102,7 +1482,182 @@ document.querySelector(".tabs").addEventListener("click", (e) => {
 const initial = (location.hash || "").replace("#","");
 if (initial === "rels") {
   document.querySelector('.tabs button[data-view="rels"]').click();
+} else if (initial === "gaps") {
+  document.querySelector('.tabs button[data-view="gaps"]').click();
 }
+</script>
+
+<script>
+// ----- Gap Detection: evidence drawer + interactions -----
+const GAPS = {
+  cfo: {
+    title: "Add CFO as a member",
+    type: "Missing Member + Function · G2 + G3 converged",
+    confidence: "High",
+    reason: "The CFO is named by a Buying Center member (Markus Berger) as the commercial sign-off gate, and the Function/Department rubric for a €1.78M framework deal independently requires Finance representation. Two independent signals converge on the same missing contact.",
+    actions: [
+      {label:"Add Member", primary:true},
+      {label:"Dismiss"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Email 5 · Markus Berger → Lena · 2026-11-04", quote:"I expect to need approximately two weeks after the meeting to run the final numbers past our CFO and legal."},
+      {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"Follow-ups: Markus: CFO + legal review Nov 11–18."}
+    ]
+  },
+  legal: {
+    title: "Add Legal contact as a member",
+    type: "Missing Member + Function · G2 + G3 converged",
+    confidence: "High",
+    reason: "Legal is named alongside the CFO as a review gate, and the rubric for a 3-year framework agreement with SLAs, penalty clauses, and exit conditions independently requires Legal representation. Converged signal.",
+    actions: [
+      {label:"Find candidate", primary:true},
+      {label:"Dismiss"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Email 5 · Markus Berger → Lena · 2026-11-04", quote:"Service levels, penalty clauses, and exit conditions · Liability caps on TrackMyTools downtime … run the final numbers past our CFO and legal."},
+      {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"Markus: CFO + legal review Nov 11–18"}
+    ]
+  },
+  markus: {
+    title: "Confirm Decision Maker role for Markus Berger",
+    type: "Role Coverage · G1 (deterministic)",
+    confidence: "High (that there IS a gap — role itself is Medium confidence)",
+    reason: "Markus is currently tagged Decision Maker with Medium confidence. His own language in two separate artifacts says he defers to Dr. Weiland on final commercial approval. This is the DM↔Influencer boundary case — worth confirming before any commercial lock-down.",
+    actions: [
+      {label:"Keep as Decision Maker", primary:true},
+      {label:"Reassign to Influencer"},
+      {label:"Dismiss"}
+    ],
+    evidence: [
+      {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"He is not making the decision — he said twice \"I need to come back to Dr. Weiland on this\" — but nothing goes through without him."},
+      {src:"Email 5 · Markus Berger → Lena · 2026-11-04", quote:"Dr. Weiland has asked me to validate all commercial clauses before she approves."}
+    ]
+  },
+  ceo: {
+    title: "Add CEO for visibility",
+    type: "Missing Member · G2 (advisory)",
+    confidence: "Medium",
+    reason: "Dr. Weiland (the Decision Maker) is briefing the CEO on Nov 25, two weeks before the board decision. The CEO is not actively engaged in the evaluation but will hear a summary of the deal before signing. Worth tracking visibility; not urgent.",
+    actions: [
+      {label:"Add Member", primary:true},
+      {label:"Dismiss"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"Katrin: brief the CEO Nov 25."}
+    ]
+  },
+  south: {
+    title: "Region South counter-voice missing",
+    type: "Role Coverage · G1 (advisory)",
+    confidence: "Medium",
+    reason: "Thomas Keller is the only contact from Region South and is classified as Blocker with Medium–High confidence. The Munich pilot cannot run without Region South buy-in, and the revised proposal has already moved the pilot to Hamburg to work around him. Identifying a Champion or Influencer in Region South would de-risk the pilot rollback.",
+    actions: [
+      {label:"Find candidates in Region South", primary:true},
+      {label:"Dismiss"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Visit 2 · Munich site demo · 2026-10-21", quote:"He walked me back to the car afterward. His tone was polite but he said, twice, \"I'm not sure this is the right time for us to switch — maybe start with one region, not Region South.\""},
+      {src:"Email 4 · Thomas → Sabine, cc Lena · 2026-10-28", quote:"Writing to you directly because I think we're moving too fast on this. … Start with a smaller region where the risk is lower. Hamburg or Dresden make more sense."}
+    ]
+  },
+  peter: {
+    title: "Peter Lang has no role signal",
+    type: "Role Coverage · G1 (deterministic)",
+    confidence: "High",
+    reason: "Peter has exactly 1 interaction in 90 days — an 11-word battery warranty question. Role Determination correctly returns Unknown/Low. A contact in the Buying Center with no role signal either becomes signal (engage them) or exits the BC (remove).",
+    actions: [
+      {label:"Engage", primary:true},
+      {label:"Remove from BC"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Email 7 · Peter Lang → Lena · 2026-11-12", quote:"What's the warranty on the 8Ah ProCORE batteries? One of my guys said 3 years, website shows 2. Which is right?"}
+    ]
+  }
+};
+
+const drawer   = document.getElementById("drawer");
+const backdrop = document.getElementById("drawer-backdrop");
+const dTitle   = document.getElementById("drawer-title");
+const dMeta    = document.getElementById("drawer-meta");
+const dReason  = document.getElementById("drawer-reason");
+const dEvid    = document.getElementById("drawer-evidence");
+const dAct     = document.getElementById("drawer-actions");
+
+function openDrawer(key){
+  const g = GAPS[key]; if(!g) return;
+  dTitle.textContent = g.title;
+  dMeta.innerHTML = `<span class="gc-type ${g.type.includes('G2 + G3')?'conv':g.type.includes('G1')?'g1':g.type.includes('G2')?'g2':'g3'}" style="font-size:10px">${g.type}</span><span>· Confidence: <b style="color:var(--ink)">${g.confidence}</b></span>`;
+  dReason.textContent = g.reason;
+  dEvid.innerHTML = g.evidence.map(e =>
+    `<div class="evid"><div class="et"><span class="k">${e.src}</span></div><div class="eq">"${e.quote}"</div></div>`
+  ).join("");
+  dAct.innerHTML = g.actions.map(a =>
+    `<button class="${a.primary?'primary':''}">${a.label}</button>`
+  ).join("");
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+  // highlight the card + chip
+  document.querySelectorAll(`.gap-card, .action-chip`).forEach(el => el.classList.toggle("selected", el.dataset.gap === key));
+}
+function closeDrawer(){
+  drawer.classList.remove("open");
+  backdrop.classList.remove("open");
+  drawer.setAttribute("aria-hidden","true");
+  document.querySelectorAll(".gap-card.selected, .action-chip.selected").forEach(el => el.classList.remove("selected"));
+}
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+backdrop.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
+
+// Card clicks (anywhere on card except the action button)
+document.querySelectorAll(".gap-card").forEach(card => {
+  card.addEventListener("click", (e) => {
+    if (e.target.closest(".gc-btn")) return; // let the button do its own thing (no-op in demo)
+    openDrawer(card.dataset.gap);
+  });
+});
+// Sources links (explicit)
+document.querySelectorAll(".gc-src").forEach(s => {
+  s.addEventListener("click", e => { e.stopPropagation(); openDrawer(s.dataset.gap); });
+});
+// Action chips in the members table
+document.querySelectorAll(".action-chip").forEach(c => {
+  c.addEventListener("click", e => { e.stopPropagation(); openDrawer(c.dataset.gap); });
+});
+// Card action buttons (demo-only — show a tiny confirmation flash)
+document.querySelectorAll(".gap-card .gc-btn").forEach(b => {
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    const orig = b.textContent;
+    b.textContent = "✓ Done";
+    b.disabled = true;
+    b.style.opacity = "0.6";
+    setTimeout(() => { b.textContent = orig; b.disabled = false; b.style.opacity = ""; }, 1800);
+  });
+});
+
+// Regenerate button — fake a pipeline run with a short shimmer
+document.getElementById("btn-regen").addEventListener("click", (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = "Regenerating…";
+  document.querySelectorAll(".gap-card").forEach(c => {
+    c.style.opacity = "0.5";
+    c.style.transition = "opacity .3s";
+  });
+  setTimeout(() => {
+    document.querySelectorAll(".gap-card").forEach(c => { c.style.opacity = ""; });
+    btn.disabled = false;
+    btn.textContent = orig;
+  }, 1600);
+});
 </script>
 
 <script>
