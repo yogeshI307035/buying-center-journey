@@ -401,6 +401,83 @@ table.members .airecom{color:var(--ink-faint);font-size:12px}
   .drawer{width:92%}
 }
 
+/* ----- Added after 2026-12-21 meeting ----- */
+
+/* Deterministic vs AI source badge on every card */
+.src-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;border:1px solid}
+.src-badge.det{background:rgba(74,222,128,.1);color:#86efac;border-color:rgba(74,222,128,.35)}
+.src-badge.det::before{content:"▣";font-size:11px}
+.src-badge.ai{background:rgba(139,92,246,.1);color:#c4b5fd;border-color:rgba(139,92,246,.35)}
+.src-badge.ai::before{content:"✨";font-size:10px}
+
+/* 4-type legend grid (was 3) */
+.gap-legend-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 10px}
+@media (max-width:1100px){.gap-legend-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.gap-legend-4{grid-template-columns:1fr}}
+.gc-type.g4{background:rgba(34,211,238,.13);color:#67e8f9;border:1px solid rgba(34,211,238,.35)}
+
+/* Lifecycle diagram */
+.lifecycle{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:16px 0 8px}
+.lifecycle .lc-step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;position:relative;min-height:112px;display:flex;flex-direction:column}
+.lifecycle .lc-step.boot{border-color:rgba(74,222,128,.35)}
+.lifecycle .lc-step.refresh{border-color:rgba(139,92,246,.4)}
+.lifecycle .lc-num{position:absolute;top:10px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-faint);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.lifecycle .lc-tag{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.lifecycle .lc-title{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:4px;line-height:1.3}
+.lifecycle .lc-desc{font-size:12px;color:var(--ink-dim);line-height:1.5}
+.lifecycle .lc-arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:20px}
+.lifecycle .outcomes{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.lifecycle .outcomes .oc{background:#0f1217;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--ink-dim);line-height:1.5}
+.lifecycle .outcomes .oc b{color:var(--ink);display:block;margin-bottom:3px;font-size:12.5px}
+@media (max-width:1000px){
+  .lifecycle{grid-template-columns:1fr;gap:6px}
+  .lifecycle .lc-arrow{display:none}
+  .lifecycle .outcomes{grid-template-columns:1fr}
+}
+
+/* Action-oriented buttons on cards — second button for "do the thing" */
+.gc-btn.action{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:#fff;font-weight:600}
+.gc-btn.action:hover{filter:brightness(1.1)}
+.gc-btn.action::before{content:"→ ";opacity:.8}
+
+/* Developer-contract block per gap type */
+.dev-contract{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;margin:14px 0 8px;overflow:hidden}
+.dev-contract summary{list-style:none;padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.dev-contract summary::-webkit-details-marker{display:none}
+.dev-contract summary::after{content:"▸";margin-left:auto;color:var(--ink-faint);transition:transform .15s}
+.dev-contract[open] summary::after{transform:rotate(90deg)}
+.dev-contract summary:hover{background:var(--panel-2)}
+.dev-contract .dc-body{padding:4px 18px 18px;border-top:1px solid var(--line);background:#0f1217}
+.dc-body table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.dc-body table th,.dc-body table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.dc-body table th{color:var(--ink-faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.04em;width:130px}
+.dc-body table td code{font-family:"SF Mono",ui-monospace,monospace;font-size:12px;color:#c7d2fe;background:var(--panel-2);padding:1px 5px;border-radius:3px}
+.dc-body .shape{font-family:"SF Mono",ui-monospace,monospace;font-size:12px;color:#86efac;background:#0b0d10;padding:10px 12px;border-radius:6px;border:1px solid var(--line);white-space:pre-wrap;line-height:1.55;margin-top:6px}
+
+/* Roadmap slider */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;position:relative}
+.roadmap::before{content:"";position:absolute;top:34px;left:12px;right:12px;height:2px;background:linear-gradient(90deg,#4ade80 0%,#4ade80 25%,#8b5cf6 25%,#8b5cf6 50%,#fbbf24 50%,#fbbf24 75%,#67e8f9 75%,#67e8f9 100%);z-index:0;opacity:.35}
+.roadmap .rm{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;position:relative;z-index:1}
+.roadmap .rm-chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;margin-bottom:8px}
+.rm-1 .rm-chip{background:rgba(74,222,128,.15);color:#86efac}
+.rm-2 .rm-chip{background:rgba(139,92,246,.15);color:#c4b5fd}
+.rm-3 .rm-chip{background:rgba(251,191,36,.15);color:#ffd977}
+.rm-4 .rm-chip{background:rgba(34,211,238,.15);color:#67e8f9}
+.roadmap .rm-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px;line-height:1.3}
+.roadmap .rm-when{font-size:11px;color:var(--ink-faint);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.roadmap .rm-desc{font-size:12px;color:var(--ink-dim);line-height:1.5}
+.roadmap .rm-now{position:absolute;top:-8px;right:10px;background:#4ade80;color:#06121f;font-size:9px;font-weight:700;padding:3px 7px;border-radius:999px;letter-spacing:.06em}
+@media (max-width:900px){.roadmap{grid-template-columns:1fr}.roadmap::before{display:none}}
+
+/* Transcript callout */
+.quote-callout{background:#0f1217;border-left:3px solid #8b5cf6;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:12.5px;color:var(--ink-dim);line-height:1.6}
+.quote-callout .src{display:block;margin-top:6px;font-size:11px;color:var(--ink-faint);font-style:normal}
+.quote-callout em{color:var(--ink);font-style:normal}
+
+/* Two-button card footer when we have action+secondary */
+.gap-card .gc-foot.two{display:flex;gap:8px;flex-wrap:wrap}
+.gap-card .gc-foot.two .gc-btn{flex:0 1 auto}
+
 </style>
 </head>
 <body>
@@ -1200,12 +1277,15 @@ she approves.</span>"
 
 <header>
   <h1>Buying Center Gap Detection — Bosch × Weiland Bau</h1>
-  <div class="sub">Lena has 7 contacts in the Buying Center, roles determined, relationships mapped. Gap Detection answers the next question: <b>what's missing?</b> Same cast, same 13 artifacts as the Roles and Relationships tabs — this view shows the exact gap cards that come out of the AI pipeline, each traceable to source emails and notes.</div>
+  <div class="sub">Lena has 7 contacts in the Buying Center, roles determined, relationships mapped. Gap Detection answers the next question: <b>what's missing?</b> Same cast, same 13 artifacts as the Roles and Relationships tabs — this view shows the exact gap cards that come out of the AI pipeline, each traceable to source emails and notes. <b>Updated after the Dec 21 review</b> — now covers four gap types including a new Relationship Gap, plus engagement-freshness.</div>
   <nav class="jump">
     <a href="#g-rail">Focus for today</a>
     <a href="#g-members">Members &amp; AI Recom</a>
+    <a href="#g-lifecycle">Lifecycle</a>
     <a href="#g-legend">Gap types</a>
-    <a href="#g-pipeline">How it works</a>
+    <a href="#g-pipeline">Pipeline</a>
+    <a href="#g-dev-contract">Dev contract</a>
+    <a href="#g-roadmap">Roadmap</a>
     <a href="#g-testing">How to test</a>
   </nav>
 </header>
@@ -1214,104 +1294,180 @@ she approves.</span>"
   <div class="rail-head">
     <div>
       <p class="gaps-hello"><b>Lena</b>, here are a few things you could focus on today.</p>
-      <p class="gaps-sub">6 gaps detected for Weiland Bau × Fleet Modernization opportunity · ordered by severity × confidence · click any card for evidence.</p>
+      <p class="gaps-sub">8 gaps detected for Weiland Bau × Fleet Modernization opportunity · ordered by severity × confidence · click any card for evidence · <span class="src-badge det">Deterministic</span> fires from a rule, <span class="src-badge ai">AI</span> from a model call.</p>
     </div>
     <button class="btn-regen" id="btn-regen">Regenerate</button>
   </div>
 
   <div class="rail" id="gap-rail">
 
-    <!-- Card 1: Add CFO (G2+G3 converged, High) -->
+    <!-- Card 1: Add CFO (G2+G3 converged, AI, High) -->
     <div class="gap-card" data-gap="cfo">
       <div class="gc-head">
-        <span class="gc-ai">✨</span>
+        <span class="src-badge ai">AI</span>
         <span class="gc-type conv">Missing Member + Function</span>
         <span class="gc-conf">High</span>
       </div>
       <div class="gc-title">Add CFO as a member</div>
       <div class="gc-desc">Referenced by Markus Berger as the commercial sign-off gate. Finance function is unrepresented on a €1.78M framework deal.</div>
-      <div class="gc-foot">
+      <div class="gc-foot two">
         <span class="gc-src" data-gap="cfo">Sources (2)</span>
-        <button class="gc-btn primary">Add Member</button>
+        <button class="gc-btn action">Add &amp; draft intro email</button>
       </div>
     </div>
 
-    <!-- Card 2: Add Legal (G2+G3 converged, High) -->
+    <!-- Card 2: Add Legal (G2+G3 converged, AI, High) -->
     <div class="gap-card" data-gap="legal">
       <div class="gc-head">
-        <span class="gc-ai">✨</span>
+        <span class="src-badge ai">AI</span>
         <span class="gc-type conv">Missing Member + Function</span>
         <span class="gc-conf">High</span>
       </div>
       <div class="gc-title">Add Legal contact as a member</div>
       <div class="gc-desc">3-year framework with SLAs, penalty clauses, exit conditions. Markus explicitly references legal review in Email 5.</div>
-      <div class="gc-foot">
+      <div class="gc-foot two">
         <span class="gc-src" data-gap="legal">Sources (2)</span>
-        <button class="gc-btn primary">Add Member</button>
+        <button class="gc-btn action">Find candidate &amp; email</button>
       </div>
     </div>
 
-    <!-- Card 3: Confirm Markus DM (G1 deterministic, High) -->
+    <!-- Card 3: NEW — Relationship gap Sabine → Katrin (G4, AI, High) -->
+    <div class="gap-card" data-gap="sabine-katrin">
+      <div class="gc-head">
+        <span class="src-badge ai">AI</span>
+        <span class="gc-type g4">Relationship Gap</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">New influence relationship: Sabine → Katrin</div>
+      <div class="gc-desc">Sabine coaches Lena before Katrin meetings and shares materials with her directly. An edge should connect them on the graph — currently missing.</div>
+      <div class="gc-foot two">
+        <span class="gc-src" data-gap="sabine-katrin">Sources (3)</span>
+        <button class="gc-btn action">Confirm relationship</button>
+      </div>
+    </div>
+
+    <!-- Card 4: Confirm Markus DM (G1 deterministic, High) -->
     <div class="gap-card" data-gap="markus">
       <div class="gc-head">
-        <span class="gc-ai">✨</span>
-        <span class="gc-type g1">Role Coverage</span>
+        <span class="src-badge det">Deterministic</span>
+        <span class="gc-type g1">Role Gap</span>
         <span class="gc-conf">High</span>
       </div>
       <div class="gc-title">Confirm Decision Maker role for Markus Berger</div>
       <div class="gc-desc">Tagged DM at Medium confidence. His own words say he defers to Dr. Weiland on final approval — he may be an Influencer, not a DM.</div>
-      <div class="gc-foot">
+      <div class="gc-foot two">
         <span class="gc-src" data-gap="markus">Sources (2)</span>
-        <button class="gc-btn">Reassign</button>
+        <button class="gc-btn action">Review &amp; reassign</button>
       </div>
     </div>
 
-    <!-- Card 4: Add CEO (G2 advisory, Medium) -->
+    <!-- Card 5: Peter engage-or-remove (G1 deterministic, High) — now action-oriented -->
+    <div class="gap-card" data-gap="peter">
+      <div class="gc-head">
+        <span class="src-badge det">Deterministic</span>
+        <span class="gc-type g1">Role Gap</span>
+        <span class="gc-conf">High</span>
+      </div>
+      <div class="gc-title">Peter Lang has no role signal</div>
+      <div class="gc-desc">1 interaction in 90 days (11 words). Either engage him in the next 7 days to establish a role, or remove him from the Buying Center.</div>
+      <div class="gc-foot two">
+        <span class="gc-src" data-gap="peter">Sources (1)</span>
+        <button class="gc-btn action">Send check-in email</button>
+      </div>
+    </div>
+
+    <!-- Card 6: NEW — Engagement freshness, Rolf (G5 deterministic, Medium) -->
+    <div class="gap-card" data-gap="rolf-cold">
+      <div class="gc-head">
+        <span class="src-badge det">Deterministic</span>
+        <span class="gc-type g1">Engagement Gap</span>
+        <span class="gc-conf">Medium</span>
+      </div>
+      <div class="gc-title">Rolf Dietrich hasn't been engaged in 57 days</div>
+      <div class="gc-desc">IT Influencer with no activity since Oct 25. TrackMyTools is a cloud component — IT alignment can't drift this close to Dec 10 board decision.</div>
+      <div class="gc-foot two">
+        <span class="gc-src" data-gap="rolf-cold">Sources (1)</span>
+        <button class="gc-btn action">Draft email</button>
+      </div>
+    </div>
+
+    <!-- Card 7: Add CEO (G2 advisory, AI, Medium) -->
     <div class="gap-card" data-gap="ceo">
       <div class="gc-head">
-        <span class="gc-ai">✨</span>
+        <span class="src-badge ai">AI</span>
         <span class="gc-type g2">Missing Member</span>
         <span class="gc-conf">Medium</span>
       </div>
       <div class="gc-title">Add CEO for visibility</div>
       <div class="gc-desc">Dr. Weiland is briefing the CEO on Nov 25 before the board decision. Worth tracking visibility even if the CEO isn't actively engaged.</div>
-      <div class="gc-foot">
+      <div class="gc-foot two">
         <span class="gc-src" data-gap="ceo">Sources (1)</span>
         <button class="gc-btn">Add Member</button>
       </div>
     </div>
 
-    <!-- Card 5: Region South counter-voice (G1 advisory, Medium) -->
+    <!-- Card 8: Region South counter-voice (G1 advisory, AI, Medium) -->
     <div class="gap-card" data-gap="south">
       <div class="gc-head">
-        <span class="gc-ai">✨</span>
-        <span class="gc-type g1">Role Coverage</span>
+        <span class="src-badge ai">AI</span>
+        <span class="gc-type g1">Role Gap</span>
         <span class="gc-conf">Medium</span>
       </div>
       <div class="gc-title">Region South counter-voice missing</div>
       <div class="gc-desc">Thomas Keller is the only Region South contact and is classified Blocker. The pilot cannot run without that region's buy-in.</div>
-      <div class="gc-foot">
+      <div class="gc-foot two">
         <span class="gc-src" data-gap="south">Sources (2)</span>
         <button class="gc-btn">Find candidates</button>
       </div>
     </div>
 
-    <!-- Card 6: Peter engage-or-remove (G1 deterministic, High) -->
-    <div class="gap-card" data-gap="peter">
-      <div class="gc-head">
-        <span class="gc-ai">✨</span>
-        <span class="gc-type g1">Role Coverage</span>
-        <span class="gc-conf">High</span>
-      </div>
-      <div class="gc-title">Peter Lang has no role signal</div>
-      <div class="gc-desc">1 interaction in 90 days (11 words). Either engage him in the next 7 days to establish a role, or remove him from the Buying Center.</div>
-      <div class="gc-foot">
-        <span class="gc-src" data-gap="peter">Sources (1)</span>
-        <button class="gc-btn">Engage</button>
-      </div>
+  </div>
+</section>
+
+<section id="g-lifecycle">
+  <h2>How Gap Detection fits the Buying Center lifecycle</h2>
+  <p>This diagram was the single most confused point in the Dec 21 review — pin it clearly. A member in the Buying Center was <b>not</b> added by Gap Detection; it was added when the rep created the committee. Gap Detection fires on every <b>refresh</b> and surfaces the four gap types in the carousel.</p>
+  <div class="quote-callout">
+    <em>"So first we created a buying centre. We click on create and then we figured out, okay, based on the interactions and all that we have selected members. So first thing, we have actually identified 10 members, right? … Now in doing that there might be possibility that few roles are not identified or few relationships are not identified."</em>
+    <span class="src">— Yogesh, Dec 21 2026, 32:32 / 33:33</span>
+  </div>
+
+  <div class="lifecycle">
+    <div class="lc-step boot">
+      <span class="lc-num">1</span>
+      <div class="lc-tag">User action</div>
+      <div class="lc-title">Create Buying Center</div>
+      <div class="lc-desc">Rep clicks "Create". System returns a candidate contact list ranked by engagement. Rep accepts or adjusts the pre-selection. Members land in the committee.</div>
+    </div>
+    <div class="lc-arrow">→</div>
+    <div class="lc-step boot">
+      <span class="lc-num">2</span>
+      <div class="lc-tag">AI · initial run</div>
+      <div class="lc-title">Determine Role + Relationship</div>
+      <div class="lc-desc">For every selected member, the AI determines a role (DM, Champion, Influencer, Blocker, Unknown) and inter-member relationships. Some roles may land Unknown (Peter Lang case) — that is expected, not a bug.</div>
+    </div>
+    <div class="lc-arrow">→</div>
+    <div class="lc-step refresh">
+      <span class="lc-num">3</span>
+      <div class="lc-tag">User action</div>
+      <div class="lc-title">Click Regenerate</div>
+      <div class="lc-desc">Rep triggers a refresh. The pipeline pulls the latest 90 days of interactions and re-runs the four detectors. Carousel repopulates; action chips attach to rows.</div>
+    </div>
+    <div class="lc-arrow">→</div>
+    <div class="lc-step refresh">
+      <span class="lc-num">4</span>
+      <div class="lc-tag">AI · outcomes</div>
+      <div class="lc-title">Three things may happen</div>
+      <div class="lc-desc">Per-member role switch, role fill-in for a previously Unknown member, or a new relationship edge emerges. All three surface as carousel cards and dashed edges on the graph until the rep confirms.</div>
     </div>
 
+    <div class="outcomes">
+      <div class="oc"><b>a. Role switch</b>Blocker → Champion or similar. Carousel card: "AI update · Thomas's role may have shifted." Rep confirms or rejects.</div>
+      <div class="oc"><b>b. Role fill-in</b>Previously Unknown role now determined. Carousel card: "Peter Lang's role has been determined as Influencer." Rep accepts.</div>
+      <div class="oc"><b>c. New relationship</b>Edge not in the current graph. Dashed line appears on the graph <b>and</b> a card appears in the carousel. Rep clicks either to confirm.</div>
+    </div>
   </div>
+  <p style="margin-top:14px;font-size:13px"><b>Dual-surface rule for new relationships.</b> Per the Dec 21 discussion, a newly inferred relationship appears in <i>both</i> places: as a dashed edge on the relationship graph (ambient hint) and as a card in the carousel (prominent nudge). The rep can confirm from either surface.</p>
 </section>
 
 <section id="g-members">
@@ -1334,7 +1490,7 @@ she approves.</span>"
         <tr>
           <td><span class="avatar">KW</span><span class="cname">Dr. Katrin Weiland</span></td>
           <td><span class="tag tag-dm">Decision Maker</span><span class="tag tag-conf">High</span></td>
-          <td class="airecom">—</td>
+          <td><span class="action-chip" data-gap="sabine-katrin">1 Action</span></td>
           <td class="cdept">Executive</td>
           <td class="cdept">COO</td>
         </tr>
@@ -1348,7 +1504,7 @@ she approves.</span>"
         <tr>
           <td><span class="avatar">SH</span><span class="cname">Sabine Hoffmann</span></td>
           <td><span class="tag tag-champion">Champion</span><span class="tag tag-conf">High</span></td>
-          <td class="airecom">—</td>
+          <td><span class="action-chip" data-gap="sabine-katrin">1 Action</span></td>
           <td class="cdept">Operations</td>
           <td class="cdept">Fleet &amp; Tools Manager</td>
         </tr>
@@ -1369,7 +1525,7 @@ she approves.</span>"
         <tr>
           <td><span class="avatar">RD</span><span class="cname">Rolf Dietrich</span></td>
           <td><span class="tag tag-influencer">Influencer</span><span class="tag tag-conf">Medium</span></td>
-          <td class="airecom">—</td>
+          <td><span class="action-chip" data-gap="rolf-cold">1 Action</span></td>
           <td class="cdept">IT</td>
           <td class="cdept">IT Infrastructure Lead</td>
         </tr>
@@ -1386,36 +1542,229 @@ she approves.</span>"
 </section>
 
 <section id="g-legend">
-  <h2>The three gap types this story covers</h2>
-  <p>The AI looks for three kinds of structural weakness in the Buying Center. Obsolete-contact pruning and relationship-path gaps are tracked as separate stories.</p>
-  <div class="gap-legend">
+  <h2>The four gap types this story covers</h2>
+  <p>After the Dec 21 review, the model has four gap types — not three. Each card in the carousel above carries both a type badge and a <b>source badge</b>: <span class="src-badge det">Deterministic</span> fires from a hard-coded rule; <span class="src-badge ai">AI</span> comes from a model call. Reps don't need to know the difference — devs do.</p>
+  <div class="quote-callout">
+    <em>"So the carousel can be deterministic and AI generated both. Right here, we need to just tell whatever gap exists in the buying centre, overall buying centre, that is we need to highlight here."</em>
+    <span class="src">— Yogesh, Dec 21 2026, 47:07</span>
+  </div>
+
+  <div class="gap-legend-4">
     <div class="gl">
-      <span class="gl-tag gc-type g1">Role Coverage · G1</span>
-      <div class="gl-title">A critical role is absent, under-powered, or held with low confidence</div>
-      <div class="gl-desc">Deterministic rule layer first (no DM? no Champion on a near-close deal? low confidence on the DM slot?). AI advisory layer suggests structural concerns on top — for Weiland Bau, the lack of a counter-voice in Region South.</div>
+      <span class="gl-tag gc-type g1">Role Gap · G1</span>
+      <div class="gl-title">A role is missing, uncertain, or a member has no role signal</div>
+      <div class="gl-desc">No DM identified. DM confidence stuck at Medium. A member with zero interaction data (Peter Lang). <b>Mostly deterministic</b> — rules on role presence + confidence + member inactivity. AI advisory for structural concerns like "no Champion in Region South."</div>
     </div>
     <div class="gl">
       <span class="gl-tag gc-type g2">Missing Member · G2</span>
-      <div class="gl-title">A deal-relevant person is named in interactions but not yet in the BC</div>
-      <div class="gl-desc">Named Entity Extraction over emails + notes, then a significance filter rejects people merely cc'd or mentioned in passing. Also suppresses reference customers (Kraft Bau) and selling-side names (Bosch SE).</div>
+      <div class="gl-title">A deal-relevant person is named in interactions but not in the BC</div>
+      <div class="gl-desc">Named Entity Extraction over the last 90 days of emails + notes, with a significance filter to drop people cc'd in passing. Suppresses reference customers (Kraft Bau) and selling-side names (Bosch SE). <b>Purely AI-driven.</b></div>
     </div>
     <div class="gl">
       <span class="gl-tag gc-type g3">Function Gap · G3</span>
       <div class="gl-title">A function required by the deal shape is unrepresented</div>
-      <div class="gl-desc">Tenant-editable rubric: deal &gt; €500K → Finance + Procurement; framework agreement → Legal; cloud component → IT, Security; construction + tools → Operations + Safety. Set-difference against BC departments.</div>
+      <div class="gl-desc">Tenant-editable rubric: deal &gt; €500K → Finance + Procurement; framework → Legal; cloud → IT, Security; construction + tools → Operations + Safety. Set-difference against BC departments. <b>Deterministic rubric + AI candidate-ranking</b> on top.</div>
+    </div>
+    <div class="gl">
+      <span class="gl-tag gc-type g4">Relationship Gap · G4 <span style="color:#67e8f9;font-weight:700">new</span></span>
+      <div class="gl-title">A member has no influence connection, or a new edge is detected</div>
+      <div class="gl-desc">Added after Dec 21 review. "Catherine is sitting alone — nobody has an influence to her" is a gap. So is a <b>newly inferred</b> edge from interactions (Sabine → Katrin). Dual-surface: dashed edge on the graph <b>and</b> card in carousel.</div>
     </div>
   </div>
+
   <p style="margin-top:14px;font-size:13px"><b>Convergence.</b> When G2 and G3 produce the same actionable gap — e.g., CFO is both named by Markus <i>and</i> required by the deal-value rubric — the UI shows <b>one card with both evidence streams stacked</b>, not two. Look at cards 1 and 2 in the rail above: both carry the "Missing Member + Function" badge.</p>
+
+  <p style="margin-top:8px;font-size:13px"><b>Engagement sub-gap.</b> If a member hasn't been engaged in &gt;45 days during an active evaluation, we also raise a deterministic Role Gap flagged as <i>Engagement</i> — see Rolf Dietrich's card above. This was explicitly moved <b>in scope</b> during the Dec 21 review.</p>
 </section>
 
 <section id="g-pipeline">
   <h2>How the pipeline runs</h2>
-  <p>Deterministic rules fire first — they're cheap, explainable, and need no model call. The LLM is reserved for the two jobs rules can't do: pulling named people out of free-text notes, and reasoning about structural coverage.</p>
+  <p>Deterministic rules fire first — they're cheap, explainable, and need no model call. The LLM is reserved for the jobs rules can't do: pulling named people out of free-text notes, inferring relationships, and reasoning about structural coverage.</p>
   <div class="pipeline">
-    <div class="pstep"><div class="pn">1</div><h4>Rule layer · G1 + G3</h4><p>Check role presence, DM confidence, cold-start members. Apply the function rubric against BC departments. Emits High-confidence gaps directly.</p></div>
+    <div class="pstep"><div class="pn">1</div><h4>Rule layer · G1 + G3 + Engagement</h4><p>Check role presence, DM confidence, cold-start members, engagement-freshness threshold. Apply function rubric against BC departments. Emits High-confidence deterministic gaps directly.</p></div>
     <div class="pstep"><div class="pn">2</div><h4>LLM · G2 extraction</h4><p>Prompt A: extract every deal-relevant person named in the last 90 days of emails + notes. Filter out BC members, selling-side, reference customers.</p></div>
-    <div class="pstep"><div class="pn">3</div><h4>LLM · G1 advisory</h4><p>Prompt B: given the committee + deal context + rules already fired, is there additional structural weakness? (e.g., no Region South voice beyond a Blocker.)</p></div>
-    <div class="pstep"><div class="pn">4</div><h4>Converge + rank</h4><p>Merge G2 + G3 cards when they point at the same missing person. Rank by severity × confidence. Suppress dismissed gaps for 14 days.</p></div>
+    <div class="pstep"><div class="pn">3</div><h4>LLM · G4 relationship inference</h4><p>Prompt B: for every pair of BC members with shared interactions, infer whether a directed influence relationship now exists that isn't yet on the graph.</p></div>
+    <div class="pstep"><div class="pn">4</div><h4>LLM · G1 advisory</h4><p>Prompt C: given the committee + deal context + rules already fired, is there additional structural weakness? (e.g., no Region South voice beyond a Blocker.)</p></div>
+    <div class="pstep"><div class="pn">5</div><h4>Converge + rank</h4><p>Merge G2 + G3 cards when they point at the same missing person. Deduplicate G4 against existing edges. Rank by severity × confidence. Suppress dismissed gaps for 14 days.</p></div>
+    <div class="pstep"><div class="pn">6</div><h4>Dual-surface G4</h4><p>Relationship gaps render as <i>both</i> a carousel card <i>and</i> a dashed edge on the graph. Rep confirms from either surface; both resolve together.</p></div>
+  </div>
+</section>
+
+<section id="g-dev-contract">
+  <h2>Developer contract per gap type</h2>
+  <p>Expand each block to see what the backend has to do, the inputs it reads, and the output shape the carousel expects. These are the four implementation units — one per gap type — plus the convergence step.</p>
+
+  <details class="dev-contract">
+    <summary><span class="src-badge det">Deterministic</span><span class="gc-type g1">G1 · Role Gap</span> Role presence, confidence, zero-signal members, engagement freshness</summary>
+    <div class="dc-body">
+      <table>
+        <tr><th>Trigger</th><td>Every refresh on an Account × active Opportunity. Also on opportunity lifecycle events (value change, stage advance, close-date move).</td></tr>
+        <tr><th>Inputs</th><td><code>BuyingCenter.members[]</code> with their <code>role</code> + <code>confidence</code> + <code>lastInteractionAt</code> · <code>Opportunity.totalValue</code>, <code>closeDate</code>, <code>stage</code></td></tr>
+        <tr><th>Rules</th><td>
+          1. <code>!hasRole("DecisionMaker")</code> → emit "Missing DM" · High<br>
+          2. <code>!hasRole("Champion") &amp;&amp; daysToClose &lt; 60</code> → emit "Missing Champion" · High<br>
+          3. <code>DM.confidence &lt;= "Medium"</code> → emit "DM uncertain" · High<br>
+          4. <code>member.interactionCount == 0</code> within 90 days → emit "Zero signal — engage or remove" · High<br>
+          5. <code>daysSince(member.lastInteractionAt) &gt; 45 &amp;&amp; member.role in ["Champion","DM","Influencer"]</code> → emit "Engagement gap" · Medium
+        </td></tr>
+        <tr><th>Output shape</th><td><div class="shape">{
+  "gapId": "g1-peter-zero-signal",
+  "type": "G1",
+  "source": "deterministic",
+  "subtype": "zero_signal" | "missing_role" | "uncertain_role" | "engagement",
+  "anchorMemberId": "contact-7",
+  "confidence": "High",
+  "summary": "Peter Lang has no role signal",
+  "suggestedActions": [
+    {"id":"send_checkin_email","label":"Send check-in email","deeplink":"/email/compose?to=..."},
+    {"id":"remove_from_bc","label":"Remove from BC"}
+  ],
+  "evidence": [{"artifactType":"email","id":"email-7","date":"2026-11-12"}]
+}</div></td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="dev-contract">
+    <summary><span class="src-badge ai">AI</span><span class="gc-type g2">G2 · Missing Member</span> NER + significance filter over the interaction corpus</summary>
+    <div class="dc-body">
+      <table>
+        <tr><th>Trigger</th><td>Every refresh. Cached by <code>sha256(interactionSet)</code> — only re-runs when new interactions arrive.</td></tr>
+        <tr><th>Inputs</th><td>All <code>Email.plainContent</code>, <code>Appointment.notes[]</code>, <code>Visit.notes[]</code> for the Account in the last 90 days · Current BC member names + aliases · Full Account contact directory</td></tr>
+        <tr><th>Model call</th><td>Prompt A (see <code>BuyingCenter_GapDetection_UserStory.md</code> §GenAI Prompt Design). Returns an array of candidates with <code>name</code>, <code>title_or_role_mentioned</code>, <code>deal_relevance_evidence</code>, <code>confidence</code>.</td></tr>
+        <tr><th>Post-filters</th><td>
+          • Drop entities matching BC member names (case-insensitive, trimmed, last-name + first-initial threshold)<br>
+          • Drop entities from the selling organization (hardcoded org name match)<br>
+          • Drop reference customers (named in context "customer like us" / "reference")<br>
+          • Dedupe against open G2 gaps in the last 14 days
+        </td></tr>
+        <tr><th>Output shape</th><td><div class="shape">{
+  "gapId": "g2-cfo",
+  "type": "G2",
+  "source": "ai",
+  "extractedEntity": {
+    "name": "CFO (unnamed)",
+    "nameKnown": false,
+    "titleMentioned": "CFO",
+    "departmentMentioned": "Finance"
+  },
+  "confidence": "High",
+  "summary": "Add CFO as a member",
+  "suggestedActions": [
+    {"id":"add_and_draft_email","label":"Add &amp; draft intro email"},
+    {"id":"dismiss","label":"Dismiss"}
+  ],
+  "evidence": [
+    {"artifactType":"email","id":"email-5","date":"2026-11-04","quote":"..."},
+    {"artifactType":"appointment","id":"appt-3","date":"2026-11-05","quote":"..."}
+  ]
+}</div></td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="dev-contract">
+    <summary><span class="src-badge det">Deterministic</span><span class="src-badge ai">AI</span><span class="gc-type g3">G3 · Function Gap</span> Rubric lookup + AI candidate ranking</summary>
+    <div class="dc-body">
+      <table>
+        <tr><th>Trigger</th><td>Every refresh. Rubric is per-tenant and cached — only re-runs the AI ranking step when the rubric result changes.</td></tr>
+        <tr><th>Inputs</th><td><code>BuyingCenter.members[].department</code> · <code>Opportunity.totalValue</code>, <code>dealType</code>, <code>products[]</code> · <code>Account.industry</code> · Tenant <code>functionRubric</code> table · Account contact directory</td></tr>
+        <tr><th>Rubric (tenant-editable)</th><td>
+          deal &gt; €500K → Finance, Procurement · dealType = Framework → Legal · product = Software/Cloud → IT, Security · industry = Construction + Tools → Operations, Safety · Regulated industry → Compliance
+        </td></tr>
+        <tr><th>Step 1 — deterministic</th><td>Set-difference: required functions ∩ BC departments → missing functions list.</td></tr>
+        <tr><th>Step 2 — AI</th><td>For each missing function, rank up to 3 candidate contacts from the Account directory by <code>department</code> + <code>jobRole</code> fit + recent interaction content alignment. Returns ordered candidate list or empty.</td></tr>
+        <tr><th>Output shape</th><td><div class="shape">{
+  "gapId": "g3-finance",
+  "type": "G3",
+  "source": "hybrid",
+  "missingFunction": "Finance",
+  "triggerRule": "deal_value_gt_500k",
+  "candidates": [
+    {"contactId":"c-91","name":"...", "fitScore":0.82},
+    {"contactId":"c-47","fitScore":0.61}
+  ],
+  "confidence": "High",
+  "convergesWith": ["g2-cfo"]
+}</div></td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="dev-contract">
+    <summary><span class="src-badge ai">AI</span><span class="gc-type g4">G4 · Relationship Gap</span> Pairwise influence inference + graph diff</summary>
+    <div class="dc-body">
+      <table>
+        <tr><th>Trigger</th><td>Every refresh, after G1 fills in any Unknown roles (so the prompt can use roles as context).</td></tr>
+        <tr><th>Inputs</th><td>All pairs <code>(A, B)</code> of BC members with ≥1 shared interaction in the last 90 days · Current graph edges · Member roles</td></tr>
+        <tr><th>Model call</th><td>Reuses the Relationship Determination prompt. Scopes only to pairs <b>not already connected</b> in the current graph, plus any pair whose evidence set has changed since the last run.</td></tr>
+        <tr><th>Graph diff</th><td>For each returned edge: if it's new → emit G4 with dual-surface flag. If direction flipped on an existing edge → emit G4 "edge direction change." If an existing edge's confidence dropped → do not emit a gap (model noise, not actionable).</td></tr>
+        <tr><th>Output shape</th><td><div class="shape">{
+  "gapId": "g4-sabine-katrin",
+  "type": "G4",
+  "source": "ai",
+  "subtype": "new_edge",
+  "edge": {
+    "from": "contact-3",
+    "to": "contact-1",
+    "direction": "influences",
+    "confidence": "High"
+  },
+  "dualSurface": true,
+  "suggestedActions": [
+    {"id":"confirm_relationship","label":"Confirm relationship"},
+    {"id":"reject","label":"Reject"}
+  ],
+  "evidence": [...]
+}</div></td></tr>
+        <tr><th>UI rendering</th><td>Dashed edge on relationship graph AND card in carousel. Rep confirm on either side resolves both. Rep reject dismisses both for 14 days.</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="dev-contract">
+    <summary><span class="src-badge det">Deterministic</span><span style="color:var(--ink-dim);font-size:12px">post-processing</span> Convergence + ranking + suppression</summary>
+    <div class="dc-body">
+      <table>
+        <tr><th>Converge</th><td>If G2 and G3 produce gaps pointing at the same missing person (G2's extracted entity matches G3's missing function), emit <b>one</b> card with <code>type: "G2+G3"</code> and stacked evidence. CFO + Legal in the Weiland Bau demo are the canonical cases.</td></tr>
+        <tr><th>Rank</th><td>Severity × confidence. Deterministic High beats AI High. Deterministic Medium beats AI Medium. Advisory gaps (AI suggestions beyond the rules) rank last within their confidence band.</td></tr>
+        <tr><th>Suppress</th><td>Dismissed gaps don't re-surface for 14 days unless the underlying evidence changes (new artifact containing the extracted entity, deal attribute change that re-triggers the rubric, etc.).</td></tr>
+        <tr><th>Resolve</th><td>Gaps auto-resolve when the action is taken: G2 "add CFO" resolves when a Finance-department contact lands in the BC. G4 "confirm Sabine→Katrin" resolves when the edge is confirmed on either surface.</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section id="g-roadmap">
+  <h2>Roadmap</h2>
+  <p>Uday explicitly asked for this view during the Dec 21 review: "it's good to probably you have this in mind — maybe if you can have it in one slider." Four sequential chunks, with the agentic layer running in parallel starting right after MVP.</p>
+
+  <div class="roadmap">
+    <div class="rm rm-1">
+      <span class="rm-now">We are here</span>
+      <span class="rm-chip">Chunk 1 · MVP</span>
+      <div class="rm-title">Buying Center at Account level</div>
+      <div class="rm-when">Jan 2027</div>
+      <div class="rm-desc">Account contacts only. Role + Relationship + Gap Detection (the three tabs of this demo). Four gap types; all surfacing in carousel + anchored action chips.</div>
+    </div>
+    <div class="rm rm-2">
+      <span class="rm-chip">Chunk 2 · Expand</span>
+      <div class="rm-title">Opportunity &amp; Account Plan</div>
+      <div class="rm-when">H1 2027</div>
+      <div class="rm-desc">Same engine, applied to Opportunity (committee seeded on create from Account's BC) and Account Plan. "Relatively very low effort" (Yogesh, 27:59) — opportunity BC inherits from Account automatically.</div>
+    </div>
+    <div class="rm rm-3">
+      <span class="rm-chip">Chunk 3 · Contacts</span>
+      <div class="rm-title">Partner + Network contacts</div>
+      <div class="rm-when">H2 2027</div>
+      <div class="rm-desc">Extend NER + role inference to partner contacts and Intelligence team's network contacts. Covers people in emails who are not yet account contacts (Raghu, 42:01).</div>
+    </div>
+    <div class="rm rm-4">
+      <span class="rm-chip">Chunk 4 · Agent</span>
+      <div class="rm-title">Agentic flow (Joule / CC)</div>
+      <div class="rm-when">Parallel from H1 2027</div>
+      <div class="rm-desc">@CC agent surfaces BC insights in Joule. Rep asks "who's missing from my BC?" and the agent runs Gap Detection + suggests next-step actions. Not sequential — runs in parallel to Chunks 2 and 3.</div>
+    </div>
   </div>
 </section>
 
@@ -1423,8 +1772,10 @@ she approves.</span>"
   <h2>How to test</h2>
   <ol style="padding-left:20px;color:var(--ink-dim);font-size:14px;line-height:1.7">
     <li>Seed the tenant per section 8 of <code class="q">JOURNEY_Bosch_Weiland_BuyingCenter.md</code> — Weiland Bau account, 7 contacts, 7 emails, 3 appointments, 3 visits. Also seed a non-BC Account contact directory with a CFO and a Head of Legal so G3 candidate-ranking has somewhere to land.</li>
-    <li>Run Role Determination. Verify the Members table above matches (Katrin DM High, Markus DM Medium, Sabine Champion High, Thomas Blocker, Ingrid Influencer High, Rolf Influencer Medium, Peter Unknown Low).</li>
-    <li>Run Gap Detection. The rail should return <b>exactly six cards</b> in the order shown, with the exact source citations shown in the evidence drawer (click any card).</li>
+    <li>Run initial Role + Relationship Determination. Verify the Members table above matches (Katrin DM High, Markus DM Medium, Sabine Champion High, Thomas Blocker, Ingrid Influencer High, Rolf Influencer Medium, Peter Unknown Low).</li>
+    <li>Click <b>Regenerate</b>. The rail should return <b>8 cards</b> in the order shown, with the exact source citations shown in the evidence drawer (click any card).</li>
+    <li>Verify the <b>dual-surface</b> rule for G4: the Sabine → Katrin card in the carousel should also render as a <i>dashed edge</i> on the Relationship Determination tab's graph. Confirming on either surface should resolve both.</li>
+    <li>Verify the <b>Deterministic vs AI</b> source badge is correct on every card: cards 4, 5, 6 should carry <i>Deterministic</i>; cards 1, 2, 3, 7, 8 should carry <i>AI</i>.</li>
     <li>Test the suppression rules:
       <ul>
         <li>Verify <b>Kraft Bau</b> is NOT extracted as a missing person — it's a reference customer, not a Weiland employee (Email 1).</li>
@@ -1433,13 +1784,14 @@ she approves.</span>"
       </ul>
     </li>
     <li>Test the convergence rule: the CFO gap should return as <b>one card</b> with 2 evidence sources (Email 5 + Appt 3), NOT as two cards (one G2 "add CFO", one G3 "Finance missing").</li>
+    <li>Test the engagement-freshness rule: back-date Rolf's last interaction to ≤ 44 days ago. Expected: the "Rolf hasn't been engaged" card disappears. Back-date to 46 days. Expected: card reappears.</li>
     <li>Dismiss the "Add CEO" card. Re-run. Expected: card does not reappear for 14 days unless a new artifact mentions the CEO.</li>
     <li>Add a new email where Markus says "Dr. Weiland has delegated final commercial approval to me." Re-run. Expected: the "Confirm Markus DM" card disappears — the deferral evidence is now contradicted.</li>
   </ol>
 </section>
 
 <footer>
-  Journey authored 2026-12-17 · Companion to <b>BuyingCenter_GapDetection_UserStory.md</b> · Reuses the Weiland Bau cast from the <a href="#roles">role-determination</a> and <a href="#rels">relationship-determination</a> tabs · Owner: Yogesh Vijay
+  Journey authored 2026-11-13 · Gap Detection tab added 2026-12-17 · Updated 2026-12-21 after Dec 21 review (added G4 Relationship Gap, Engagement sub-gap, lifecycle diagram, dev-contract blocks, roadmap, deterministic/AI source badges) · Companion to <b>BuyingCenter_GapDetection_UserStory.md</b> · Reuses the Weiland Bau cast from the <a href="#roles">role-determination</a> and <a href="#rels">relationship-determination</a> tabs · Owner: Yogesh Vijay
 </footer>
 
 </div>
@@ -1496,7 +1848,7 @@ const GAPS = {
     confidence: "High",
     reason: "The CFO is named by a Buying Center member (Markus Berger) as the commercial sign-off gate, and the Function/Department rubric for a €1.78M framework deal independently requires Finance representation. Two independent signals converge on the same missing contact.",
     actions: [
-      {label:"Add Member", primary:true},
+      {label:"Add & draft intro email", primary:true},
       {label:"Dismiss"},
       {label:"Snooze 7 days"}
     ],
@@ -1511,7 +1863,7 @@ const GAPS = {
     confidence: "High",
     reason: "Legal is named alongside the CFO as a review gate, and the rubric for a 3-year framework agreement with SLAs, penalty clauses, and exit conditions independently requires Legal representation. Converged signal.",
     actions: [
-      {label:"Find candidate", primary:true},
+      {label:"Find candidate & email", primary:true},
       {label:"Dismiss"},
       {label:"Snooze 7 days"}
     ],
@@ -1520,9 +1872,25 @@ const GAPS = {
       {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"Markus: CFO + legal review Nov 11–18"}
     ]
   },
+  "sabine-katrin": {
+    title: "New influence relationship: Sabine → Katrin",
+    type: "Relationship Gap · G4",
+    confidence: "High",
+    reason: "Sabine coaches Lena before every Katrin meeting, shares Lena's materials with Katrin directly, and is named by Katrin as the future program owner. This is a strong influence edge — currently absent from the graph. Dual-surface: it appears as a dashed edge on the Relationship Determination tab and as this card. Confirming on either resolves both.",
+    actions: [
+      {label:"Confirm relationship", primary:true},
+      {label:"Reject"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Email 2 · Sabine → Lena, cc Ingrid · 2026-09-23", quote:"I shared it with Katrin yesterday and she asked me to set up a direct meeting with you during her Stuttgart visit on Sep 30. … Between us: she's more convinced about the tracking service than about changing the tools themselves, so lean into TrackMyTools in the meeting."},
+      {src:"Visit 1 · Stuttgart HQ · 2026-09-30", quote:"Sabine was quiet during the meeting — deliberately, I think. Let Katrin drive. On the walk back to the lobby Sabine said 'that was about as positive as Katrin gets, she liked you.'"},
+      {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"She wants Sabine named as program owner in the contract."}
+    ]
+  },
   markus: {
     title: "Confirm Decision Maker role for Markus Berger",
-    type: "Role Coverage · G1 (deterministic)",
+    type: "Role Gap · G1 (deterministic)",
     confidence: "High (that there IS a gap — role itself is Medium confidence)",
     reason: "Markus is currently tagged Decision Maker with Medium confidence. His own language in two separate artifacts says he defers to Dr. Weiland on final commercial approval. This is the DM↔Influencer boundary case — worth confirming before any commercial lock-down.",
     actions: [
@@ -1533,6 +1901,34 @@ const GAPS = {
     evidence: [
       {src:"Appointment 3 · Commercial deep-dive · 2026-11-05", quote:"He is not making the decision — he said twice \"I need to come back to Dr. Weiland on this\" — but nothing goes through without him."},
       {src:"Email 5 · Markus Berger → Lena · 2026-11-04", quote:"Dr. Weiland has asked me to validate all commercial clauses before she approves."}
+    ]
+  },
+  peter: {
+    title: "Peter Lang has no role signal",
+    type: "Role Gap · G1 (deterministic · zero-signal)",
+    confidence: "High",
+    reason: "Peter has exactly 1 interaction in 90 days — an 11-word battery warranty question. Role Determination correctly returns Unknown/Low. A contact in the Buying Center with no role signal either becomes signal (engage them) or exits the BC (remove).",
+    actions: [
+      {label:"Send check-in email", primary:true},
+      {label:"Remove from BC"},
+      {label:"Snooze 7 days"}
+    ],
+    evidence: [
+      {src:"Email 7 · Peter Lang → Lena · 2026-11-12", quote:"What's the warranty on the 8Ah ProCORE batteries? One of my guys said 3 years, website shows 2. Which is right?"}
+    ]
+  },
+  "rolf-cold": {
+    title: "Rolf Dietrich hasn't been engaged in 57 days",
+    type: "Role Gap · G1 (deterministic · engagement)",
+    confidence: "Medium",
+    reason: "Rolf is an IT Influencer with 3 touchpoints in September–October and nothing since Oct 25. TrackMyTools is a cloud component with SSO, data residency and API dependencies — IT alignment cannot drift this close to the Dec 10 board decision. Deterministic rule: role in {Champion, DM, Influencer} + days-since-last-interaction > 45.",
+    actions: [
+      {label:"Draft check-in email", primary:true},
+      {label:"Snooze 7 days"},
+      {label:"Dismiss"}
+    ],
+    evidence: [
+      {src:"Appointment 2 · IT sync · 2026-10-14 (most recent interaction)", quote:"Rolf was pleasant, efficient, not pushing anything. … He'll send his written technical requirements by Oct 18. Won't delay. [No further interaction logged since Oct 25 follow-up email.]"}
     ]
   },
   ceo: {
@@ -1551,7 +1947,7 @@ const GAPS = {
   },
   south: {
     title: "Region South counter-voice missing",
-    type: "Role Coverage · G1 (advisory)",
+    type: "Role Gap · G1 (advisory)",
     confidence: "Medium",
     reason: "Thomas Keller is the only contact from Region South and is classified as Blocker with Medium–High confidence. The Munich pilot cannot run without Region South buy-in, and the revised proposal has already moved the pilot to Hamburg to work around him. Identifying a Champion or Influencer in Region South would de-risk the pilot rollback.",
     actions: [
@@ -1562,20 +1958,6 @@ const GAPS = {
     evidence: [
       {src:"Visit 2 · Munich site demo · 2026-10-21", quote:"He walked me back to the car afterward. His tone was polite but he said, twice, \"I'm not sure this is the right time for us to switch — maybe start with one region, not Region South.\""},
       {src:"Email 4 · Thomas → Sabine, cc Lena · 2026-10-28", quote:"Writing to you directly because I think we're moving too fast on this. … Start with a smaller region where the risk is lower. Hamburg or Dresden make more sense."}
-    ]
-  },
-  peter: {
-    title: "Peter Lang has no role signal",
-    type: "Role Coverage · G1 (deterministic)",
-    confidence: "High",
-    reason: "Peter has exactly 1 interaction in 90 days — an 11-word battery warranty question. Role Determination correctly returns Unknown/Low. A contact in the Buying Center with no role signal either becomes signal (engage them) or exits the BC (remove).",
-    actions: [
-      {label:"Engage", primary:true},
-      {label:"Remove from BC"},
-      {label:"Snooze 7 days"}
-    ],
-    evidence: [
-      {src:"Email 7 · Peter Lang → Lena · 2026-11-12", quote:"What's the warranty on the 8Ah ProCORE batteries? One of my guys said 3 years, website shows 2. Which is right?"}
     ]
   }
 };
@@ -1591,7 +1973,14 @@ const dAct     = document.getElementById("drawer-actions");
 function openDrawer(key){
   const g = GAPS[key]; if(!g) return;
   dTitle.textContent = g.title;
-  dMeta.innerHTML = `<span class="gc-type ${g.type.includes('G2 + G3')?'conv':g.type.includes('G1')?'g1':g.type.includes('G2')?'g2':'g3'}" style="font-size:10px">${g.type}</span><span>· Confidence: <b style="color:var(--ink)">${g.confidence}</b></span>`;
+  // Pick a type-badge color class
+  let typeClass = 'g1';
+  if (g.type.includes('G2 + G3')) typeClass = 'conv';
+  else if (g.type.includes('G4')) typeClass = 'g4';
+  else if (g.type.includes('G3')) typeClass = 'g3';
+  else if (g.type.includes('G2')) typeClass = 'g2';
+  else if (g.type.includes('G1')) typeClass = 'g1';
+  dMeta.innerHTML = `<span class="gc-type ${typeClass}" style="font-size:10px">${g.type}</span><span>· Confidence: <b style="color:var(--ink)">${g.confidence}</b></span>`;
   dReason.textContent = g.reason;
   dEvid.innerHTML = g.evidence.map(e =>
     `<div class="evid"><div class="et"><span class="k">${e.src}</span></div><div class="eq">"${e.quote}"</div></div>`
